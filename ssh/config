@@ -1,64 +1,81 @@
 
+# TODO:
+# 1. Merge ROMS to FTX:roms/
+# 2. Merge PUB  to WWW
+
 Host *
 	IdentityFile ~/.ssh/key
 	IdentitiesOnly yes
 
-Host old_shrine ssh-config
+
+# Server 1, formerly Firelink
+Host old_shrine
     Hostname 100.121.116.55
     User ash
 
-# Host firelink
-	# Hostname ???
-
+# Server 2
 Host majula
     Hostname 100.109.130.76
     User solaire
 
-Host github gh
+
+# Public git server for active open-source projects
+Host github
 	Hostname github.com
 	User git
 
+# Professional git server for work
+# Use namespace fname.lname/ for private repos
+# Use namespace pdc2/ for PDC2 work
 Host gitlab
 	Hostname gitlab.thalesdigital.io
 	User git
-	# userspace <fname>.<lname>/
 
-Host archive arc
-	Hostname majula
-	User arc
-
-Host git repo
-    Hostname majula
-	User git
-
+# Private git server for agents, but seems redundant
+# Usage: git clone forge:repo
 Host forge
 	Hostname majula
 	User git
 	Port 222
-	# userspace: TBD
 
+# SSH-only git server for data storage or archived projects
+# merge with forge? to be pondered
+Host git repo
+    Hostname majula
+	User git
+
+
+# Cold and chaotic storage, SSH-only
+Host archive arc
+	Hostname majula
+	User arc
+
+# File transfer host
+# Usage: sftp ftx
+Host ftx
+	Hostname majula
+	User axjab
+	Port 2022
+
+# Static site server, merge with file server
 Host www web
 	Hostname firelink
     User www
 
-Host hooks webhooks
-	Hostname firelink
-	User hooks
-
+# Public file server with simple URL
 Host publish pub
 	# Hostname firelink
 	Hostname majula
     User dufs
 
+# Target host for pkgcli
+# Usage: pkg push
 Host apt
-	Hostname old_shrine
-	# Hostname majula
-    User apt
+  	Hostname old_shrine
+	User apt
 
-Host python py
-	Hostname firelink
-    User python
-
+# DEPRECATED
+# Large video game data storage
 Host roms
   Hostname majula
   User roms

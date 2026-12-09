@@ -45,6 +45,7 @@ Link dux/dankcal				to ~/.config/dankcal
 Link dtop               to ~/.config/dtop
 Link git/config.toml		to ~/.gitconfig
 Link ghostty						to ~/.config/ghostty
+Link gpg-agent.conf     to ~/.gnupg/gpg-agent.conf
 Link gopass/config			to ~/.config/gopass/config
 Link helix/config.toml	to ~/.config/helix/config.toml
 Link helix/lang.toml		to ~/.config/helix/languages.toml

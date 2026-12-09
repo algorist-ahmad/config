@@ -1,9 +1,9 @@
 [init]
     defaultBranch = master
 
-[user]
-    name = axjab
-    email = axjab@github.com
+# [user]
+    # name = axjab
+    # email = axjab@github.com
 
 [core]
     editor = hx
