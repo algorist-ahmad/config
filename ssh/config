@@ -7,17 +7,25 @@ Host *
 	IdentityFile ~/.ssh/key
 	IdentitiesOnly yes
 
-
-# Server 1, formerly Firelink
+# Host 1, VPS, formerly Firelink
 Host old_shrine
     Hostname 100.121.116.55
     User ash
 
-# Server 2
+# Host 2, homelab
 Host majula
     Hostname 100.109.130.76
     User solaire
 
+# Host 3, microVM
+Host shop workshop
+	Hostname 172.24.0.2
+	User a
+
+# Host 4, microVM
+Host vlab lab
+	Hostname unknown
+	User agent
 
 # Public git server for active open-source projects
 Host github
@@ -31,19 +39,12 @@ Host gitlab
 	Hostname gitlab.thalesdigital.io
 	User git
 
-# Private git server for agents, but seems redundant
+# Private git server for data
 # Usage: git clone forge:repo
 Host forge
 	Hostname majula
 	User git
 	Port 222
-
-# SSH-only git server for data storage or archived projects
-# merge with forge? to be pondered
-Host git repo
-    Hostname majula
-	User git
-
 
 # Cold and chaotic storage, SSH-only
 Host archive arc
@@ -51,7 +52,7 @@ Host archive arc
 	User arc
 
 # File transfer host
-# Usage: sftp ftx
+# Usage: sftp ftx, put -r dir/
 Host ftx
 	Hostname majula
 	User axjab
@@ -75,18 +76,15 @@ Host apt
 	User apt
 
 # DEPRECATED
+
 # Large video game data storage
+# Use SFTPGo!
 Host roms
   Hostname majula
   User roms
 
-# ── Usage (shell commands) ──────────────────────────────
-# git clone git:my-repo
-# rsync -av dist/ pkg:python/
-# rsync -av fs:documents/ ~/documents/
-# sshfs fs: ~/mnt/fs
-# sshfs -o ro www: ~/mnt/www
-# sshfs pub: ~/mnt/pub
-# rsync -av file.txt drop:
-# rsync -av ~/docs/ bak:docs/
-# ssh fs                         # If shell access allowed
+# SSH-only git server for data storage or archived projects
+# Merge to archive
+Host git repo
+    Hostname majula
+	User git
