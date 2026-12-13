@@ -18,13 +18,13 @@ Host majula
     User solaire
 
 # Host 3, microVM
-Host shop workshop
-	Hostname 172.24.0.2
-	User a
+Host forge
+	Hostname 172.25.0.2
+	User agent
 
 # Host 4, microVM
 Host vlab lab
-	Hostname unknown
+	Hostname 172.26.0.2
 	User agent
 
 # Public git server for active open-source projects
@@ -41,7 +41,7 @@ Host gitlab
 
 # Private git server for data
 # Usage: git clone forge:repo
-Host forge
+Host forgejo git.alj.cx
 	Hostname majula
 	User git
 	Port 222
@@ -85,6 +85,6 @@ Host roms
 
 # SSH-only git server for data storage or archived projects
 # Merge to archive
-Host git repo
+Host old-git
     Hostname majula
 	User git
